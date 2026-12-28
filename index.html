@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JuniorrExe | Roblox Developer</title>
+<meta name="description" content="Portfolio of JuniorrExe, a Roblox developer. Current project: RPMalaysia. Commissions open.">
+<style>
+  :root { --bg:#0e1116; --card:#171c24; --line:#2a323e; --text:#eef1f5; --muted:#9aa5b4; --accent:#ffb020; --green:#3ddc84; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font:16px/1.6 system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
+  nav { border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding-top:16px; padding-bottom:16px; }
+  nav a { color:var(--muted); text-decoration:none; margin-right:18px; }
+  nav a:hover { color:var(--text); }
+  header { padding:72px 0 56px; }
+  h1 { font-size:clamp(40px, 9vw, 72px); line-height:1.05; letter-spacing:-1px; }
+  .role { color:var(--accent); font-weight:700; margin:10px 0 18px; }
+  .intro { max-width:560px; color:var(--muted); font-size:18px; }
+  .status { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:4px 14px; margin-bottom:20px; font-size:14px; }
+  .status::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--green); margin-right:8px; }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .btn { display:inline-block; background:var(--accent); color:#17120a; font-weight:700; text-decoration:none; padding:11px 20px; border-radius:8px; }
+  .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .btn.off { background:var(--line); color:var(--muted); cursor:default; }
+  section { padding:44px 0; border-top:1px solid var(--line); }
+  h2 { font-size:28px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; }
+  .card p { color:var(--muted); }
+  .videos { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+  .videos iframe, .placeholder { width:100%; aspect-ratio:16/9; border:1px solid var(--line); border-radius:12px; }
+  .placeholder { display:flex; align-items:center; justify-content:center; background:var(--card); color:var(--muted); }
+  .contacts { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  .contacts strong { display:block; font-size:20px; }
+  footer { border-top:1px solid var(--line); padding:24px 0 40px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong>JuniorrExe</strong>
+    <div><a href="#work">Work</a><a href="#project">RPMalaysia</a><a href="#commissions">Commissions</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <span class="status">Commissions open</span>
+    <h1>JuniorrExe</h1>
+    <p class="role">Roblox Developer | Jack of All Trades</p>
+    <p class="intro">I work across most parts of game development. Here you can see my work and what I'm building now.</p>
+    <div class="buttons">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn ghost" href="#contact">Contact me</a>
+    </div>
+  </header>
+
+  <section id="work">
+    <h2>My Work</h2>
+    <div class="videos" id="videos"></div>
+  </section>
+
+  <section id="project">
+    <h2>Current Project: RPMalaysia</h2>
+    <div class="card">
+      <p>RPMalaysia is the project I'm working on now. Join the Discord to follow its progress and see updates.</p>
+      <div class="buttons"><a class="btn" id="discord">Join the Discord</a></div>
+    </div>
+  </section>
+
+  <section id="commissions">
+    <h2>Commissions: Open</h2>
+    <div class="card">
+      <p>Have an idea for your Roblox game? Send me a message with what you need, your budget and your deadline.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contacts">
+      <div class="card"><p>Discord</p><strong>cry_ing</strong></div>
+      <div class="card"><p>Roblox</p><strong>JuniorrExe</strong></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; JuniorrExe</div></footer>
+
+<script>
+  // ===== ADD YOUR LINKS HERE =====
+
+  // Paste YouTube links between the brackets, each in quotes, separated by commas.
+  // Example: ["https://youtu.be/abc123XYZ_0", "https://www.youtube.com/watch?v=def456UVW_1"]
+  const YOUTUBE_LINKS = [
+    "https://youtu.be/4cTqTyB4US0",
+    "https://www.youtube.com/watch?v=X0KzzekCDAs",
+    "https://www.youtube.com/watch?v=q1DmRY7fkm4"
+  ];
+
+  // Paste your RPMalaysia Discord invite between the quotes.
+  const DISCORD_INVITE = "https://discord.gg/nY4qxsphvh";
+
+  // ===== No need to change anything below =====
+
+  const videos = document.getElementById("videos");
+  for (const link of YOUTUBE_LINKS) {
+    const match = link.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+    if (!match) continue;
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + match[1];
+    frame.title = "JuniorrExe video";
+    frame.loading = "lazy";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow = "encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    videos.appendChild(frame);
+  }
+  if (!videos.children.length) {
+    videos.innerHTML = '<div class="placeholder">Videos coming soon</div>';
+  }
+
+  const discord = document.getElementById("discord");
+  if (DISCORD_INVITE) {
+    discord.href = DISCORD_INVITE;
+    discord.target = "_blank";
+    discord.rel = "noopener";
+  } else {
+    discord.textContent = "Discord link coming soon";
+    discord.classList.add("off");
+  }
+</script>
+</body>
+</html>
